@@ -1,0 +1,56 @@
+* { box-sizing: border-box }
+body {
+  margin: 0; color: #ffebc7; background: #090b11;
+  background-image: radial-gradient(ellipse at 50% 36%, #272028, transparent 73%);
+  min-height: 100vh; min-height: 100svh; padding: 24px 0;
+  display: grid; place-items: center;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+main { width: min(94vw, 1160px, max(520px, calc((100svh - 264px) * 16 / 9))) }
+h1 {
+  display: flex; align-items: center; gap: 4%; margin: 0;
+  font-size: clamp(27px, min(7vw, 7vh), 68px); letter-spacing: .1em;
+  font-weight: normal; text-shadow: 0 2px 22px #eda34726;
+  text-transform: uppercase; color: #f5ce8c;
+}
+h1::before, h1::after {
+  content: ''; height: 1px; flex: 1;
+  background: linear-gradient(to right, transparent, #b68b52);
+}
+h1::after { transform: scaleX(-1) }
+section { position: relative; box-shadow: 0 20px 62px #0009; outline: 1px solid #876640 }
+video { display: block; width: 100%; height: auto; background: #000; aspect-ratio: 16 / 9 }
+button {
+  position: absolute; inset: 0; width: 100%; border: 0; cursor: pointer;
+  background: linear-gradient(transparent 62%, #07091180);
+}
+button svg {
+  display: block; margin: auto; width: clamp(58px, 10vw, 98px);
+  border-radius: 50%; box-shadow: 0 4px 28px #0008; transition: transform .2s;
+}
+button:hover svg { transform: scale(1.06) }
+:focus-visible { outline: 3px solid #ffe1a8; outline-offset: 4px }
+footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; position: relative }
+h2 { margin: 0; font-weight: normal; font-size: clamp(21px, 3.4vw, 34px) }
+small, a { font: 14px/1.6 system-ui, sans-serif; color: #c3b9ae }
+a { color: #f3cb92; text-underline-offset: 4px; white-space: nowrap }
+a:hover { color: white }
+@media (max-width: 480px) { footer { margin-top: 15px } small, a { font-size: 12px } }
+@media (max-height: 480px) and (orientation: landscape) {
+  body { padding: 0; background: black }
+  main { width: min(100vw, 177.77svh) }
+  h1, footer { display: none }
+  main { display: flex; flex-direction: column }
+  nav { order: 1 }
+  section { outline: none }
+}
+nav {
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(18px, 4vw, 46px); margin: 8px auto clamp(14px, 2.4vh, 24px);
+}
+nav a {
+  padding: 9px 0; text-decoration: none; font: clamp(14px, 3.8vw, 21px) Georgia, serif;
+  color: #d0c3b4; border-bottom: 2px solid transparent;
+}
+nav a[aria-current] { color: #ffdc99; border-color: #dca85a }
+@media (max-width: 350px) { nav a { font-size: 12px } }

@@ -13,56 +13,15 @@
   <meta property="og:image:alt" content="Four Hollowspire heroes in the Bell Vault">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#090b11">
-  <style>
-    * { box-sizing: border-box }
-    body {
-      margin: 0; color: #ffebc7; background: #090b11;
-      background-image: radial-gradient(ellipse at 50% 36%, #272028, transparent 73%);
-      min-height: 100vh; min-height: 100svh; padding: 24px 0;
-      display: grid; place-items: center;
-      font-family: Georgia, 'Times New Roman', serif;
-    }
-    main { width: min(94vw, 1160px, max(520px, calc((100svh - 218px) * 16 / 9))) }
-    h1 {
-      display: flex; align-items: center; gap: 4%; margin: 0 0 clamp(18px, 3vh, 34px);
-      font-size: clamp(27px, min(7vw, 7vh), 68px); letter-spacing: .1em;
-      font-weight: normal; text-shadow: 0 2px 22px #eda34726;
-      text-transform: uppercase; color: #f5ce8c;
-    }
-    h1::before, h1::after {
-      content: ''; height: 1px; flex: 1;
-      background: linear-gradient(to right, transparent, #b68b52);
-    }
-    h1::after { transform: scaleX(-1) }
-    section { position: relative; box-shadow: 0 20px 62px #0009; outline: 1px solid #876640 }
-    video { display: block; width: 100%; height: auto; background: #000; aspect-ratio: 16 / 9 }
-    button {
-      position: absolute; inset: 0; width: 100%; border: 0; cursor: pointer;
-      background: linear-gradient(transparent 62%, #07091180);
-    }
-    button svg {
-      display: block; margin: auto; width: clamp(58px, 10vw, 98px);
-      border-radius: 50%; box-shadow: 0 4px 28px #0008; transition: transform .2s;
-    }
-    button:hover svg { transform: scale(1.06) }
-    :focus-visible { outline: 3px solid #ffe1a8; outline-offset: 4px }
-    footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; position: relative }
-    h2 { margin: 0; font-weight: normal; font-size: clamp(21px, 3.4vw, 34px) }
-    small, a { font: 14px/1.6 system-ui, sans-serif; color: #c3b9ae }
-    a { color: #f3cb92; text-underline-offset: 4px; white-space: nowrap }
-    a:hover { color: white }
-    @media (max-width: 480px) { footer { margin-top: 15px } small, a { font-size: 12px } }
-    @media (max-height: 480px) and (orientation: landscape) {
-      body { padding: 0; background: black }
-      main { width: min(100vw, 177.77svh) }
-      h1, footer { display: none }
-      section { outline: none }
-    }
-  </style>
+  <link rel="stylesheet" href="showcase.css">
 </head>
 <body>
   <main>
     <h1>Hollowspire</h1>
+    <nav aria-label="Choose a film">
+      <a href="./" aria-current="page">Seven Party Ultimates</a>
+      <a href="east-wing.html">East Wing Bosses</a>
+    </nav>
     <section aria-label="Showcase">
       <video width="1920" height="1080" controls playsinline preload="none" poster="poster.jpg" src="hollowspire.mp4" aria-label="Hollowspire gameplay with all seven party ultimates">
         <a href="hollowspire.mp4">Watch the video</a>
@@ -82,21 +41,6 @@
       <a href="hollowspire.mp4" download>Download MP4</a>
     </footer>
   </main>
-  <script>
-    const player = document.querySelector('video');
-    const play = document.querySelector('button');
-    player.controls = false;
-    play.hidden = false;
-    function showControls() {
-      play.hidden = true;
-      player.controls = true;
-    }
-    play.addEventListener('click', () => {
-      showControls();
-      player.focus({ preventScroll: true });
-      player.play().catch(showControls);
-    });
-    player.addEventListener('play', showControls);
-  </script>
+  <script src="player.js"></script>
 </body>
 </html>
